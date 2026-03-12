@@ -70,6 +70,7 @@ describe("models-config merge helpers", () => {
     const merged = mergeProviderModels(
       {
         api: "anthropic-messages",
+        baseUrl: "https://kimi.example/v1",
         headers: { "User-Agent": "claude-code/0.1.0" },
         models: [
           {
@@ -77,11 +78,15 @@ describe("models-config merge helpers", () => {
             name: "Kimi for Coding",
             input: ["text", "image"],
             reasoning: true,
+            cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+            contextWindow: 128_000,
+            maxTokens: 8_192,
           },
         ],
       } as ProviderConfig,
       {
         api: "anthropic-messages",
+        baseUrl: "https://kimi.example/v1",
         headers: { "X-Kimi-Tenant": "tenant-a" },
         models: [
           {
@@ -89,6 +94,9 @@ describe("models-config merge helpers", () => {
             name: "Kimi for Coding",
             input: ["text", "image"],
             reasoning: true,
+            cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+            contextWindow: 128_000,
+            maxTokens: 8_192,
           },
         ],
       } as ProviderConfig,
